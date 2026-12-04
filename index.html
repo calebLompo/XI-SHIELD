@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081827">
+    <meta name="description" content="Analysez un message ou un lien suspect avec Ξ-SHIELD. Une première aide à la vigilance, directement dans votre navigateur.">
+    <title>Ξ-SHIELD — Votre sécurité numérique</title>
+    <link rel="icon" href="icons/shield.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+    <script src="security-analysis.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Ξ-SHIELD, accueil">
+        <span class="brand-mark" aria-hidden="true">Ξ</span>
+        <span>Ξ-SHIELD</span>
+      </a>
+      <span class="header-note"><span class="status-dot" aria-hidden="true"></span> Protection numérique accessible</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">VOTRE ALLIÉ CONTRE LES FRAUDES NUMÉRIQUES</p>
+        <h1 id="page-title">Un message vous semble suspect&nbsp;?</h1>
+        <p class="hero-copy">Examinez ses signaux de risque avant de répondre, de cliquer ou d'envoyer de l'argent.</p>
+      </section>
+
+      <section class="analyzer-card" aria-labelledby="analyzer-title">
+        <div class="card-heading">
+          <div>
+            <p class="step-label">ANALYSE RAPIDE <span>·</span> 100 % dans votre navigateur</p>
+            <h2 id="analyzer-title">Collez le message ou le lien</h2>
+          </div>
+          <span class="shield-icon" aria-hidden="true">✓</span>
+        </div>
+
+        <form id="analysis-form">
+          <label class="sr-only" for="message-input">Message ou lien à analyser</label>
+          <textarea id="message-input" name="message" maxlength="5000" placeholder="Ex. : Votre compte sera bloqué. Cliquez ici pour confirmer vos informations..." required></textarea>
+          <div class="input-meta">
+            <span>Ne partagez pas de mots de passe ni de codes secrets.</span>
+            <span id="char-count">0 / 5000</span>
+          </div>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">
+              <span aria-hidden="true">⌕</span> Analyser le risque
+            </button>
+            <button class="button button-quiet" id="clear-button" type="button">Effacer</button>
+          </div>
+        </form>
+
+        <div class="privacy-note">
+          <span class="privacy-icon" aria-hidden="true">◈</span>
+          <p><strong>Confidentialité :</strong> le texte reste sur cet appareil. Cette version ne l'envoie à aucun serveur.</p>
+        </div>
+        <div class="offline-tools">
+          <p class="offline-status" id="offline-status" role="status" aria-live="polite">Préparation du mode hors ligne…</p>
+          <button class="button button-install" id="install-button" type="button" hidden>Installer Ξ-SHIELD</button>
+          <details class="install-help">
+            <summary>Comment installer sur un téléphone ?</summary>
+            <p><strong>Android :</strong> ouvrez le menu du navigateur puis choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
+            <p><strong>iPhone :</strong> ouvrez cette page dans Safari, touchez « Partager », puis « Sur l'écran d'accueil ».</p>
+            <p>L'installation est proposée depuis <code>localhost</code> ou une adresse HTTPS. Chargez la page une première fois pour préparer son usage hors connexion.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="results-card" id="results" aria-labelledby="results-title" aria-live="polite" hidden>
+        <div class="results-topline">
+          <div>
+            <p class="step-label">RÉSULTAT DE L'ANALYSE</p>
+            <h2 id="results-title">Évaluation du risque</h2>
+          </div>
+          <span class="risk-badge" id="risk-badge"></span>
+        </div>
+        <div class="score-row">
+          <div class="score-value"><span id="score-value">0</span><span class="score-total">/ 100</span></div>
+          <div class="score-track" role="progressbar" aria-label="Niveau de risque estimé" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="score-track">
+            <span id="score-fill"></span>
+          </div>
+        </div>
+        <p class="result-summary" id="result-summary"></p>
+        <div class="result-columns">
+          <div class="result-section">
+            <h3>Signaux repérés</h3>
+            <ul id="signals-list"></ul>
+          </div>
+          <div class="result-section advice-section">
+            <h3>Que faire maintenant&nbsp;?</h3>
+            <ul id="advice-list"></ul>
+          </div>
+        </div>
+        <p class="disclaimer">Cette analyse repose sur des règles simples et peut se tromper. Un score faible ne garantit pas qu'un message ou un lien est sûr.</p>
+      </section>
+
+      <section class="examples" aria-labelledby="examples-title">
+        <div class="examples-heading">
+          <div>
+            <p class="step-label">POUR ESSAYER</p>
+            <h2 id="examples-title">Testez avec un exemple</h2>
+          </div>
+          <span class="examples-hint">Ces exemples sont fictifs</span>
+        </div>
+        <div class="example-list">
+          <button class="example-card" type="button" data-example="urgent">
+            <span class="example-tag tag-alert">SMS suspect</span>
+            <span class="example-copy">Votre compte sera suspendu aujourd'hui. Cliquez sur http://bit.ly/compte-verif pour le réactiver.</span>
+            <span class="example-action">Analyser cet exemple <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="example-card" type="button" data-example="money">
+            <span class="example-tag tag-warning">Demande d'argent</span>
+            <span class="example-copy">C'est urgent, envoie-moi le code que tu viens de recevoir pour débloquer mon compte.</span>
+            <span class="example-action">Analyser cet exemple <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="example-card" type="button" data-example="prize">
+            <span class="example-tag tag-alert">Faux gain</span>
+            <span class="example-copy">Félicitations, vous avez gagné un téléphone ! Payez les frais de dossier sur https://bit.ly/retrait pour recevoir votre gain.</span>
+            <span class="example-action">Analyser cet exemple <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="example-card" type="button" data-example="delivery">
+            <span class="example-tag tag-warning">Fausse livraison</span>
+            <span class="example-copy">Avis de livraison : des frais de dossier restent à payer aujourd'hui. Cliquez ici pour recevoir votre colis.</span>
+            <span class="example-action">Analyser cet exemple <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="example-card" type="button" data-example="identity">
+            <span class="example-tag tag-alert">Vol d'identité</span>
+            <span class="example-copy">Envoyez une photo de votre CNIB pour confirmer votre identité.</span>
+            <span class="example-action">Analyser cet exemple <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="example-card" type="button" data-example="ordinary">
+            <span class="example-tag tag-neutral">Message ordinaire</span>
+            <span class="example-copy">Bonjour, notre rendez-vous est confirmé pour demain à 10 h. À bientôt !</span>
+            <span class="example-action">Analyser cet exemple <span aria-hidden="true">→</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="safety-strip" aria-label="Conseils de sécurité">
+        <span class="safety-icon" aria-hidden="true">!</span>
+        <p><strong>En cas de doute, prenez le temps de vérifier.</strong> Contactez l'organisme avec un numéro officiel, jamais avec les coordonnées fournies dans le message.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Ξ-SHIELD <span class="footer-divider">·</span> Un projet de l'écosystème ΞILOM</span>
+      <span>Une aide à la vigilance, pas une garantie de sécurité.</span>
+    </footer>
+  </body>
+</html>

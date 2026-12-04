@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Ξ-SHIELD — Votre sécurité numérique",
+  "short_name": "Ξ-SHIELD",
+  "description": "Examinez les signaux de risque d'un message, localement sur votre appareil.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#081827",
+  "theme_color": "#081827",
+  "categories": ["security", "utilities"],
+  "icons": [
+    {
+      "src": "icons/shield.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
