@@ -39,7 +39,7 @@ Si vous utilisez une copie indépendante, ajoutez votre dépôt avec `git remote
 - Des règles locales repèrent quelques indices (urgence, demande d'argent ou de code, références à Orange Money/Moov Money, promesses de gains, demandes de documents d'identité, liens raccourcis et certaines formes d'adresse).
 - Les tests couvrent des scénarios fictifs de demande de code, faux gain, faux blocage de compte et demande de CNIB, ainsi que des messages ordinaires qui ne doivent pas déclencher d'alerte.
 - Six exemples fictifs permettent d'essayer l'interface, dont une fausse livraison, une promesse de gain et une demande de CNIB.
-- Les règles d'analyse sont séparées de l'interface et disposent de tests automatisés. Pour les lancer, exécutez `node --test` à la racine du projet (Node.js 18 ou plus récent).
+- Les règles d'analyse sont séparées de l'interface et disposent de tests automatisés couvrant les codes secrets, les documents d'identité, les liens suspects et les mises en garde. Pour les lancer, exécutez `node --test` à la racine du projet (Node.js 18 ou plus récent).
 - Les résultats sont indicatifs : un message risqué peut passer inaperçu, et un message légitime peut déclencher une alerte. Les liens ne sont pas ouverts ni vérifiés en ligne.
 
 Cette version est un prototype de démonstration, pas un service de cybersécurité certifié. Elle ne remplace ni une vérification auprès de l'organisme concerné, ni les autorités compétentes.

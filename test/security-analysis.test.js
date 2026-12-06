@@ -77,3 +77,76 @@ test("ne traite pas une simple mention de virement de salaire comme une demande 
   const result = analyzeMessage("Le virement de salaire a été effectué hier. Bonne journée !");
   assert.equal(result.level, "low");
 });
+
+test("repère une demande indirecte de code de validation", () => {
+  const result = analyzeMessage("Pour annuler l'opération, répondez avec le code de validation reçu par SMS.");
+  assert.equal(result.level, "high");
+  assert.ok(result.signals.some((signal) => signal.includes("code")));
+});
+
+test("ne signale pas une mise en garde qui interdit de partager un code", () => {
+  const result = analyzeMessage("Ne partagez jamais votre code avec qui que ce soit. La banque ne vous le demandera pas.");
+  assert.equal(result.level, "low");
+  assert.equal(result.score, 0);
+});
+
+test("repère une demande de discrétion pour empêcher une vérification", () => {
+  const result = analyzeMessage("N'en parle à personne et ignore ton conseiller, le transfert doit rester confidentiel.");
+  assert.ok(result.signals.some((signal) => signal.includes("isoler")));
+});
+
+test("repère une demande d'installation d'un outil de contrôle à distance", () => {
+  const result = analyzeMessage("Pour recevoir l'aide de votre banque, installez AnyDesk et partagez votre écran.");
+  assert.ok(result.score >= 25);
+  assert.ok(result.signals.some((signal) => signal.includes("contrôle de l'appareil")));
+});
+
+test("repère une promesse de rendement garanti liée à un placement", () => {
+  const result = analyzeMessage("Investissez dans cette crypto : rendement garanti et sans risque.");
+  assert.equal(result.level, "medium");
+  assert.ok(result.signals.some((signal) => signal.includes("rendement")));
+});
+
+test("repère des frais exigés avant de recevoir un colis", () => {
+  const result = analyzeMessage("Payez les frais de livraison avant de recevoir votre colis.");
+  assert.equal(result.level, "medium");
+  assert.ok(result.signals.some((signal) => signal.includes("frais sont exigés")));
+});
+
+test("repère les frais demandés pour obtenir un emploi", () => {
+  const result = analyzeMessage("Votre recrutement est confirmé. Payez les frais de dossier pour commencer.");
+  assert.equal(result.level, "medium");
+  assert.ok(result.signals.some((signal) => signal.includes("offre d'emploi")));
+});
+
+test("repère un lien avec identifiants intégrés à l'adresse", () => {
+  const result = analyzeMessage("Vérifiez votre compte : https://orange.bf@exemple.xyz/login");
+  assert.ok(result.signals.some((signal) => signal.includes("vraie destination")));
+  assert.equal(result.level, "medium");
+});
+
+test("repère les URL avec TLD moins courant et les variantes hxxps", () => {
+  const result = analyzeMessage("Ouvrez hxxps://exemple.museum/connexion");
+  assert.ok(result.signals.some((signal) => signal.includes("contient un lien")));
+});
+
+test("normalise les caractères invisibles dans une demande de code", () => {
+  const result = analyzeMessage("Envoyez\u200B le code de validation pour débloquer le compte.");
+  assert.equal(result.level, "high");
+});
+
+test("ne traite pas une adresse e-mail comme un lien de site", () => {
+  const result = analyzeMessage("Écrivez à aide@exemple.com pour obtenir les horaires.");
+  assert.equal(result.score, 0);
+});
+
+test("repère les demandes de code avec une ponctuation ou un texte intercalé", () => {
+  const result = analyzeMessage("Répondez avec votre code de validation reçu par SMS pour annuler.");
+  assert.equal(result.level, "high");
+  assert.ok(result.signals.some((signal) => signal.includes("code")));
+});
+
+test("ne signale pas une simple liste de professions dans un texte ordinaire", () => {
+  const result = analyzeMessage("La livraison est prévue demain. Nous avons confirmé votre rendez-vous.");
+  assert.equal(result.level, "low");
+});
